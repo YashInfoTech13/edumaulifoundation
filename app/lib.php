@@ -31,7 +31,7 @@ function db(): PDO {
   $o=[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_EMULATE_PREPARES=>false];
   $d = $my ? new PDO('mysql:host='.DB_HOST.';dbname='.DB_NAME.';charset=utf8mb4',DB_USER,DB_PASS,$o) : new PDO('sqlite:'.DATA.'/edumauli.sqlite',null,null,$o);
   if (!$my) $d->exec('PRAGMA busy_timeout=5000');
-  $mark=DATA.'/schema-'.($my?'mysql-'.substr(sha1(DB_HOST.DB_NAME),0,8):'sqlite');
+  $mark=DATA.'/schema2-'.($my?'mysql-'.substr(sha1(DB_HOST.DB_NAME),0,8):'sqlite');
   if (!is_file($mark)) {
     $id = $my?'INT AUTO_INCREMENT PRIMARY KEY':'INTEGER PRIMARY KEY AUTOINCREMENT'; $e=$my?' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4':'';
     foreach ([
@@ -39,6 +39,7 @@ function db(): PDO {
       "enquiries(id $id,ref VARCHAR(16) NOT NULL UNIQUE,kind VARCHAR(12),status VARCHAR(12) NOT NULL,purpose VARCHAR(255),name VARCHAR(100),email VARCHAR(150),phone VARCHAR(20),note VARCHAR(600),created_at VARCHAR(19))",
       "spending(id $id,day VARCHAR(10),amount BIGINT NOT NULL,purpose VARCHAR(100),details VARCHAR(300),created_at VARCHAR(19))",
       "admins(id $id,name VARCHAR(100),email VARCHAR(150) NOT NULL UNIQUE,pass VARCHAR(255) NOT NULL,created_at VARCHAR(19))",
+      "news(id $id,day VARCHAR(10),title VARCHAR(120),body VARCHAR(400),created_at VARCHAR(19))",
       "settings(k VARCHAR(30) PRIMARY KEY,v VARCHAR(600))","counters(k VARCHAR(30) PRIMARY KEY,n INT NOT NULL)",
       "visits(day VARCHAR(10),page VARCHAR(20),n INT NOT NULL,PRIMARY KEY(day,page))",
       "log(id $id,at VARCHAR(19),who VARCHAR(150),what VARCHAR(400))","rate(id $id,k VARCHAR(80),at INT)"] as $t) $d->exec("CREATE TABLE IF NOT EXISTS $t$e");
