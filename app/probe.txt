@@ -1,0 +1,1 @@
+If a browser can open this file, the app folder is not protected.
