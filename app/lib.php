@@ -91,7 +91,7 @@ function mark_paid(int $id,?string $paymentId,string $who,?string $when=null): b
     q('UPDATE donations SET receipt=? WHERE id=?',[sprintf('EMF/%s/%04d',fy($when),$n),$id]); $d->commit();
   } catch (Throwable $e) { $d->rollBack(); throw $e; }
   $r=one('SELECT * FROM donations WHERE id=?',[$id]); logit($who,"Payment confirmed: {$r['ref']}, ".rupees((int)$r['amount']).", receipt {$r['receipt']}");
-  if ($r['email']) mailit($r['email'],'Thank you for your donation, '.$r['receipt'],"Dear {$r['name']},\n\nThank you. We have received your donation of ".rupees((int)$r['amount'])." for: {$r['purpose']}.\n\nYour receipt: ".receipt_url($r)."\nReference number: {$r['ref']}\n\nWarm regards,\nEduMauli Foundation\n+91 94231 34196");
+  if ($r['email']) mailit($r['email'],'Thank you for your donation, '.$r['receipt'],"Dear {$r['name']},\n\nThank you. We have received your donation of ".rupees((int)$r['amount'])." for: {$r['purpose']}.\n\nYour receipt: ".receipt_url($r)."\nReference number: {$r['ref']}\n\nWarm regards,\nEduMauli Foundation\n+91 90223 58855");
   if (setting('notify')) mailit(setting('notify'),'Donation received: '.rupees((int)$r['amount']),"{$r['name']} gave ".rupees((int)$r['amount'])." for: {$r['purpose']}.\nReference: {$r['ref']}\nOpen the admin panel: ".SITE_URL.'/admin/');
   return true; }
 function receipt_url(array $r): string { return SITE_URL.'/receipt.php?ref='.$r['ref'].'&t='.$r['token']; }
