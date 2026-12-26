@@ -6,7 +6,7 @@ ini_set('display_errors','0'); ini_set('log_errors','1');
 const DATA = __DIR__.'/data';
 const CAUSES = ['School fees','Books and stationery','Uniforms','Scholarships','Skills training','Where it is needed most'];
 const DEFAULTS = ['rzp_id'=>'','rzp_secret'=>'','rzp_hook'=>'','upi'=>'','bank'=>'','account'=>'','ifsc'=>'','branch'=>'','goal'=>'0','goal_title'=>'','show_totals'=>'1','notify'=>'contact@edumaulifoundation.com','tax_ok'=>'0','tax_until'=>'2027-03-31','tax_no'=>'AAHCE9864GF20241'];
-const OFFICE = 'S. No. 3/1/2, Flat No. 202, Royal Rahadki Phase 1, Kalewadi, Pune City, Pune 411017, Maharashtra';
+const OFFICE = 'Royal Rahadki Green, Kalewadi Phata, Pune 411017';
 const SECRETS = ['rzp_secret','rzp_hook'];
 
 function h($s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
