@@ -118,7 +118,7 @@ main .letter .q{font:600 20px/1.4 "Baloo 2",sans-serif;text-align:center;margin:
 <p>I founded EduMauli Foundation in 2024 to turn that work into a formal organisation. My father and mother have been my ideal and my inspiration throughout my life, and they are the reason this foundation exists.</p>
 <p>Education is our main focus. If we want children to escape poverty, we must invest in their learning, through scholarships, textbooks and other resources. We also care about medical help, food, blankets for people without homes, and clean toilets and handwashing in schools and public places.</p>
 <p>Everyone can help someone less fortunate with the skills and means they have. Whether you donate, volunteer or are simply curious about our work, thank you.</p>
-<p><b>Amita Sanjiv Mirge</b><br>Founder and Director, EduMauli Foundation<br>Software Engineer</p></div></div></div>
+<p><b>Amita Sanjiv Mirge</b><br>Founder and Director, EduMauli Foundation<br>Software engineer, and founder of <a href="https://yashinfotech13.github.io/Dashboard/">Yash Infotech Pvt. Ltd.</a>, a Pune company for software, research and education support</p></div></div></div>
 </section>
 
 <section class="view" id="v-work">
@@ -252,7 +252,7 @@ $('fan').onclick=e=>e.target.dataset.i&&ray(+e.target.dataset.i);$('fan').onkeyd
 
 /* team */
 const who=(id,l)=>$(id).innerHTML=l.map(([n,r,p],i)=>`<div><div class="arch" style="background:${['#ffd98f','#a9e3da','#ffbfa8','#d8c0f0'][i%4]};color:#43265a">${p?`<img src="img/${p}.jpg" alt="${n}">`:n.replace(/^(Mrs?|Dr|Adv)\. /,'').split(' ').map(w=>w[0]).filter((_,j,a)=>!j||j===a.length-1).join('')}</div><h3>${n}</h3><p>${r}</p></div>`).join('');
-who('p1',[['Mrs. Amita Sanjiv Mirge','Founder and Director','amita'],['Mrs. Surekha Baliram Kathole','President','surekha'],['Mrs. Vandana Sanjiv Mirge','Vice President','vandana'],['Mr. Sanjiv Bhikuji Mirge','Secretary','sanjiv'],['Mr. Sagar Gopalrao Lande','Product Designer and Proofreader','sagar']]);
+who('p1',[['Mrs. Amita Sanjiv Mirge','Founder and Director. Also founder of <a href="https://yashinfotech13.github.io/Dashboard/">Yash Infotech Pvt. Ltd.</a>','amita'],['Mrs. Surekha Baliram Kathole','President','surekha'],['Mrs. Vandana Sanjiv Mirge','Vice President','vandana'],['Mr. Sanjiv Bhikuji Mirge','Secretary','sanjiv'],['Mr. Sagar Gopalrao Lande','Product Designer and Proofreader','sagar']]);
 who('p2',[['Mrs. Chaitali Sagar Lande','Member'],['Mr. Gopalrao Kisan Lande','Member','gopalrao'],['Mrs. Savita Gopalrao Lande','Member','savita'],['Dr. Mrugnaina Manish Kamble','Member. BDS, Mumbai','mrugnaina']]);
 who('p3',[['Dr. Prasad Subhash Halgaonkar','Technical advisor. Senior Business Analyst, Benchmark IT Solutions LLC','prasad'],['Dr. Ritu Bhattacharya','Technical advisor. Professor, SASMIRA\'s Institute of Management Studies and Research','ritu'],['Dr. Nikita Gopalrao Lande','Advisor. BAMS, MD scholar, MA in Psychology','nikita'],['Dr. Amol Purushottam Patinge','Advisor. BAMS, MD. Anusaya Clinic and Vithai Clinic, Hadapsar'],['Adv. Prajakta','Legal advisor']]);
 
