@@ -31,7 +31,7 @@ try {
   }
 
   if ($a==='public') {
-    $s=['live'=>true,'online'=>setting('rzp_id')!==''&&setting('rzp_secret')!=='','upi'=>setting('upi'),'bank'=>setting('account')!==''?['Bank'=>setting('bank'),'Account'=>setting('account'),'IFSC'=>setting('ifsc'),'Branch'=>setting('branch')]:null,'tax'=>tax_on(date('Y-m-d')),'tax_until'=>setting('tax_until')];
+    $s=['live'=>true,'online'=>setting('rzp_id')!==''&&setting('rzp_secret')!=='','upi'=>setting('upi'),'bank'=>setting('account')!==''?['Bank'=>setting('bank'),'Account'=>setting('account'),'IFSC'=>setting('ifsc'),'Branch'=>setting('branch')]:null,'tax'=>tax_on(date('Y-m-d')),'tax_until'=>setting('tax_until'),'news'=>q('SELECT day,title,body FROM news ORDER BY day DESC,id DESC LIMIT 8')->fetchAll()];
     if (setting('show_totals')==='1') $s['sun']=['goal'=>(int)setting('goal')*100,'title'=>setting('goal_title'),'raised'=>(int)val("SELECT COALESCE(SUM(amount-refunded),0) FROM donations WHERE status='paid'"),'gifts'=>(int)val("SELECT COUNT(*) FROM donations WHERE status='paid'"),'used'=>(int)val('SELECT COALESCE(SUM(amount),0) FROM spending'),
       'wall'=>array_map(fn($r)=>['name'=>$r['wall']?$r['name']:'A well-wisher','for'=>$r['purpose']],q("SELECT name,wall,purpose FROM donations WHERE status='paid' ORDER BY paid_at DESC,id DESC LIMIT 12")->fetchAll())];
     out($s);
