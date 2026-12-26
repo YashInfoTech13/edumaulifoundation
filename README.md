@@ -31,6 +31,7 @@ From GitHub: first copy `app/config.sample.php` to `app/config.php` on your host
 - Donations: check each "To check" payment against your bank, then press Received.
 - Offers of help: contact people and update their status.
 - Spending: record what the money paid for.
+- News: add a short update. It appears at the top of the home page.
 - Take a backup of the database AND of `app/data/key.php`. Without that key file, saved PAN numbers cannot be read. When you upload a new version, never overwrite or delete `app/data`.
 
 ## Please note
