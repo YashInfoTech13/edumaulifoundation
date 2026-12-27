@@ -1,5 +1,7 @@
 # EduMauli Foundation website
 
+Live website: https://edumauli.yashinfotechpune.in/ (the old GitHub address opens it too)
+
 Needs: hosting with PHP 8.1 or newer, MySQL and HTTPS (SSL). Ordinary shared hosting is enough.
 
 If you already uploaded the first version: replace every file except `app/config.php` and the `app/data` folder.
@@ -23,6 +25,9 @@ On GitHub Pages, open `pay-details.js`, type the foundation's UPI ID and bank de
 2. In Razorpay, set payment capture to automatic.
 3. Add a webhook: `https://your-site/api/?a=webhook`. Events: payment.captured, payment.failed, order.paid, refund.processed. Put the same webhook secret in Settings.
 4. Refunds are made in the Razorpay dashboard. They then appear here by themselves.
+
+## Receipts by email
+Press Received on a donation and the donor gets the receipt by email. In Settings, enter the foundation's mailbox address and its password so that emails reach the inbox, then press "Send me a test email". "Email again" on the Donations page sends a receipt once more.
 
 ## Tax and charity rules
 - 80G is OFF at first. In Settings, tick the 80G box only after your CA confirms that the approval is in force. Then donors can ask for certificates and receipts show the 80G number.
