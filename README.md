@@ -44,5 +44,5 @@ Press Received on a donation and the donor gets the receipt by email. In Setting
 
 ## Please note
 - The receipt is not the income-tax certificate. Download the donations for your CA, who files Form 113 and issues Form 114 by 31 May.
-- Email uses your host's PHP mail. Create the mailbox contact@your-domain so that messages are accepted.
+- Emails are sent from edumauli@yashinfotechpune.in, an alias of info@yashinfotechpune.in. Change it in Settings, under Mailbox for receipts.
 - Text on the Policies page is a draft for the foundation to approve.
