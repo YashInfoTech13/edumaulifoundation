@@ -50,6 +50,10 @@ try {
     if (!empty($b['tax'])) { $pan=strtoupper(clean($b['pan']??'',12)); if (!preg_match('/^[A-Z]{5}\d{4}[A-Z]$/',$pan)) throw new Bad('Please check the PAN. It looks like ABCDE1234F.'); }
     $online=setting('rzp_id')!==''&&setting('rzp_secret')!==''; $direct=setting('upi')!==''||setting('account')!=='';
     $m=($b['method']??'')==='direct'&&$direct?'direct':($online?'razorpay':($direct?'direct':'')); if ($m==='') throw new Bad('Online payment is not open yet. Please call us.');
+    /* the donor changed the amount or details before paying: keep the same reference */
+    if (!empty($b['ref'])&&$m==='direct') { $d=mine($b); if ($d['method']==='direct'&&$d['status']==='created') {
+      q("UPDATE donations SET amount=?,purpose=?,name=?,email=?,phone=?,address=?,pan=?,note=?,wall=? WHERE id=? AND status='created'",[$n*100,purpose($b['causes']??[]),$name,$email,$phone,$addr,seal($pan),clean($b['note']??'',500),empty($b['wall'])?0:1,$d['id']]);
+      out(['ref'=>$d['ref'],'token'=>$d['token'],'method'=>'direct','amount'=>$n*100]); } }
     $ref=newref('EM'); $tok=bin2hex(random_bytes(16));
     q('INSERT INTO donations(ref,token,status,method,amount,purpose,name,email,phone,address,pan,note,wall,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)',[$ref,$tok,'created',$m,$n*100,purpose($b['causes']??[]),$name,$email,$phone,$addr,seal($pan),clean($b['note']??'',500),empty($b['wall'])?0:1,now()]);
     $r=['ref'=>$ref,'token'=>$tok,'method'=>$m,'amount'=>$n*100];
