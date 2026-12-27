@@ -5,7 +5,7 @@ date_default_timezone_set('Asia/Kolkata');
 ini_set('display_errors','0'); ini_set('log_errors','1');
 const DATA = __DIR__.'/data';
 const CAUSES = ['School fees','Books and stationery','Uniforms','Scholarships','Skills training','Where it is needed most'];
-const DEFAULTS = ['rzp_id'=>'','rzp_secret'=>'','rzp_hook'=>'','upi'=>'','bank'=>'','account'=>'','ifsc'=>'','branch'=>'','goal'=>'0','goal_title'=>'','show_totals'=>'1','notify'=>'contact@edumaulifoundation.com','smtp_user'=>'','smtp_pass'=>'','smtp_host'=>'','tax_ok'=>'0','tax_until'=>'2027-03-31','tax_no'=>'AAHCE9864GF20241'];
+const DEFAULTS = ['rzp_id'=>'','rzp_secret'=>'','rzp_hook'=>'','upi'=>'','bank'=>'','account'=>'','ifsc'=>'','branch'=>'','goal'=>'0','goal_title'=>'','show_totals'=>'1','notify'=>'edumauli@yashinfotechpune.in','mail_from'=>'edumauli@yashinfotechpune.in','smtp_user'=>'','smtp_pass'=>'','smtp_host'=>'','tax_ok'=>'0','tax_until'=>'2027-03-31','tax_no'=>'AAHCE9864GF20241'];
 const OFFICE = 'Royal Rahadki Green, Kalewadi Phata, Pune 411017';
 const SECRETS = ['rzp_secret','rzp_hook','smtp_pass'];
 
@@ -60,7 +60,7 @@ function key32(): string { static $k; if ($k) return $k; $f=DATA.'/key.php';
 function seal(string $s): string { if ($s==='') return ''; $iv=random_bytes(12); $c=openssl_encrypt($s,'aes-256-gcm',key32(),OPENSSL_RAW_DATA,$iv,$t); return base64_encode($iv.$t.$c); }
 function unseal(?string $s): string { if (!$s) return ''; $b=base64_decode($s); $r=openssl_decrypt(substr($b,28),'aes-256-gcm',key32(),OPENSSL_RAW_DATA,substr($b,0,12),substr($b,12,16)); return $r===false?'':$r; }
 
-function setting(string $k): string { static $a; if ($a===null) { $a=DEFAULTS; foreach (q('SELECT k,v FROM settings') as $r) $a[$r['k']]=in_array($r['k'],SECRETS,true)?unseal($r['v']):(string)$r['v']; } return $a[$k]??''; }
+function setting(string $k): string { static $a; if ($a===null) { $a=DEFAULTS; foreach (q('SELECT k,v FROM settings') as $r) $a[$r['k']]=in_array($r['k'],SECRETS,true)?unseal($r['v']):(string)$r['v']; } $x=$a[$k]??''; return $k==='notify'&&$x==='contact@'.'edumaulifoundation.com'?DEFAULTS['notify']:$x; } // the first alert address was on a domain that does not exist
 function save_setting(string $k,string $v): void { q('DELETE FROM settings WHERE k=?',[$k]); q('INSERT INTO settings(k,v) VALUES(?,?)',[$k,in_array($k,SECRETS,true)?seal($v):$v]); }
 
 /* 80G is offered to donors only after an admin confirms with the CA that the approval is in force */
@@ -113,8 +113,8 @@ function send_receipt(array $r,string $who): bool {
   logit($who,($ok?'Receipt emailed: ':'RECEIPT EMAIL NOT SENT: ').$r['receipt']); return $ok; }
 function mailit(string $to,string $sub,string $body,string $html=''): bool {
   if (!filter_var($to,FILTER_VALIDATE_EMAIL)) return false; $smtp=setting('smtp_user')!==''&&setting('smtp_pass')!=='';
-  $host=preg_replace('/^www\./','',(string)parse_url(SITE_URL,PHP_URL_HOST)); $from=$smtp?setting('smtp_user'):'contact@'.$host; $sub='=?UTF-8?B?'.base64_encode(preg_replace('/[\r\n]+/',' ',$sub)).'?=';
-  $b64=fn($s)=>chunk_split(base64_encode($s)); $head="From: EduMauli Foundation <$from>\r\nMIME-Version: 1.0\r\n";
+  $host=preg_replace('/^www\./','',(string)parse_url(SITE_URL,PHP_URL_HOST)); $from=setting('mail_from')?:($smtp?setting('smtp_user'):'contact@'.$host); $sub='=?UTF-8?B?'.base64_encode(preg_replace('/[\r\n]+/',' ',$sub)).'?=';
+  $b64=fn($s)=>chunk_split(base64_encode($s)); $head="From: EduMauli Foundation <$from>\r\nReply-To: <$from>\r\nMIME-Version: 1.0\r\n";
   if ($html==='') { $head.="Content-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64"; $data=$b64($body); }
   else { $m='b'.bin2hex(random_bytes(12)); $head.="Content-Type: multipart/alternative; boundary=\"$m\""; $p=fn($t,$s)=>"--$m\r\nContent-Type: text/$t; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n".$b64($s); $data=$p('plain',$body).$p('html',$html)."--$m--\r\n"; }
   try { $ok=$smtp?smtp($from,$to,"To: <$to>\r\nSubject: $sub\r\nDate: ".date('r')."\r\nMessage-ID: <".bin2hex(random_bytes(12))."@$host>\r\n$head\r\n\r\n$data"):@mail($to,$sub,$data,$head); }
