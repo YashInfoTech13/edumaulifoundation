@@ -15,6 +15,9 @@ From GitHub: first copy `app/config.sample.php` to `app/config.php` on your host
 6. If a red warning about the "app" folder appears, stop and ask your host to block that folder.
 7. Make one small real donation yourself. Check the receipt, the admin panel and the email.
 
+## Take payments without PHP hosting
+On GitHub Pages, open `pay-details.js`, type the foundation's UPI ID and bank details, and save. Donors then pay by UPI or bank transfer and send the details by WhatsApp or email. Check your bank before you send a receipt. On PHP hosting, enter the details in the admin panel instead; this file is then ignored.
+
 ## Razorpay
 1. Open an account in the foundation's name and finish its KYC. Start with test keys, then change to live keys.
 2. In Razorpay, set payment capture to automatic.
